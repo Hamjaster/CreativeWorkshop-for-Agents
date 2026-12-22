@@ -237,6 +237,22 @@ class Errors(unittest.TestCase):
                 self.assertEqual(f.read(4), b"\x89PNG")
             self.assertEqual(os.listdir(folder), ["custom.png"])
 
+    def test_cli_explicit_output_writes_through_a_symlink(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+            target = os.path.join(folder, "target.png")
+            link = os.path.join(folder, "link.png")
+            with open(target, "wb") as f:
+                f.write(b"old")
+            try:
+                os.symlink("target.png", link)
+            except OSError:
+                self.skipTest("symlinks are not available")
+            cli = self.s["interface"]
+            self.assertEqual(cli.main(["run", "image.adjust.invert", FIXTURE, "-o", link]), 0)
+            self.assertTrue(os.path.islink(link))
+            with open(target, "rb") as f:
+                self.assertEqual(f.read(4), b"\x89PNG")
+
     def test_cli_explicit_output_creates_missing_parent_folders(self):
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
             dest = os.path.join(folder, "new", "nested", "custom.png")

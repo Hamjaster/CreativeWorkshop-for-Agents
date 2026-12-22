@@ -206,17 +206,18 @@ class CLI:
         ref, source = result["output"], result["input"]
         stem = os.path.splitext(os.path.basename(source))[0]
         if output and count == 1 and not output.endswith((os.sep, "/")) and not os.path.isdir(output):
-            parent = os.path.dirname(os.path.abspath(output))
+            dest = os.path.realpath(output)   # write through a symlink instead of replacing it
+            parent = os.path.dirname(dest)
             os.makedirs(parent, exist_ok=True)
             with tempfile.TemporaryDirectory(dir=parent, prefix=".cw-tmp-") as staging:
                 tmp = os.path.join(staging, "data")
                 shutil.copyfile(ref["path"], tmp)
-                if os.path.exists(output):
+                if os.path.exists(dest):
                     try:
-                        shutil.copymode(output, tmp)
+                        shutil.copymode(dest, tmp)
                     except OSError:
                         pass
-                os.replace(tmp, output)
+                os.replace(tmp, dest)
             return output
         folder = output or os.path.dirname(source)
         if output:
