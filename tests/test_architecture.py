@@ -5,6 +5,7 @@
 import contextlib
 import io
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -122,6 +123,24 @@ class Pyramid(unittest.TestCase):
         steps = self.s["pipeline"].compile(self.s["pipeline"].load(os.path.join(ROOT, "recipes/image/social/retro-avatar.yaml")))
         self.assertEqual(len(steps), 5)
         self.assertEqual([s["depth"] for s in steps], [0, 1, 1, 1, 0])
+
+
+class Docs(unittest.TestCase):
+    def test_documented_recipes_exist(self):
+        recipes = {os.path.relpath(os.path.join(folder, name), ROOT).replace(os.sep, "/")
+                   for folder, _, names in os.walk(os.path.join(ROOT, "recipes")) for name in names}
+        stems = {os.path.splitext(os.path.basename(path))[0] for path in recipes}
+        for doc in ("README.md", "AGENTS.md", "skills/creative-workshop/SKILL.md"):
+            with open(os.path.join(ROOT, doc), encoding="utf-8") as f:
+                text = f.read()
+            for path in re.findall(r"recipes/[\w/-]+\.yaml", text.replace("\\", "/")):
+                with self.subTest(doc=doc, recipe=path):
+                    self.assertIn(path, recipes)
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
+            shortcuts = f.read().split("Studio Shortcuts", 1)[1].split("\n## ")[0]
+        for name in re.findall(r"\(`([a-z0-9-]+)`\)", shortcuts):
+            with self.subTest(shortcut=name):
+                self.assertIn(name, stems)
 
 
 class Errors(unittest.TestCase):

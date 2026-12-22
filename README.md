@@ -123,9 +123,9 @@ CreativeWorkshop also ships with ready-to-run **Studio Shortcuts** you can trigg
 
 | Category | One-Command Studio Workflows |
 | :--- | :--- |
-| **Brand, Logos & E-Commerce** | Instant AI background cutout + tight crop (`clean-cutout`), photo to clean vector SVG logo (`from-photo`), web-optimized SVG (`clean-svg`), print-ready vector PDF (`logo-to-pdf`), icon badge generator (`icon-to-png-badge`), extract full brand color ramp from any photo (`from-photo-ramp`). |
+| **Brand, Logos & E-Commerce** | Instant AI background cutout + tight crop (`clean-cutout`), photo to clean vector SVG logo (`from-photo`), web-optimized SVG (`clean-svg`), print-ready vector PDF (`logo-to-pdf`), icon badge generator (`to-png-badge`), extract full brand color ramp from any photo (`from-photo-ramp`). |
 | **Social Media & Photography** | 9:16 vertical Reel converter (`vertical-reel`), video clip to crisp GIF (`clip-to-gif`), auto keyframe GIF (`keyframes-gif`), keyframe bundle (`keyframes-zip`), stylized retro avatar (`retro-avatar`), social profile picture (`profile-picture`), one-click photo polish (`auto-polish`), hero web image compressor (`hero-compress`), vintage film print (`vintage-print`), warm analog look (`warm-vintage`), negative glow art (`negative-glow`), seamless tileable web texture (`seamless-web`), metadata-free privacy share (`clean-share`). |
-| **Podcasts, Docs, Fonts & 3D** | Broadcast-ready podcast audio (`clean-and-loud`), web-compressed PDF (`web-ready`), scanned document OCR to Markdown (`scan-to-markdown`), Markdown to publication PDF (`markdown-to-pdf`), PDF to clean HTML (`pdf-to-html`), PDF cover preview image (`to-preview-image`), ultra-fast WOFF2 Latin web font (`optimize-latin`), watertight 3D-print-ready repaired mesh (`ready-mesh`). |
+| **Podcasts, Docs, Fonts & 3D** | Broadcast-ready podcast audio (`clean-and-loud`), web-compressed PDF (`web-ready`), scanned document OCR to Markdown (`to-markdown`), Markdown to publication PDF (`markdown-to-pdf`), PDF to clean HTML (`pdf-to-html`), PDF cover preview image (`to-preview-image`), ultra-fast WOFF2 Latin web font (`optimize-latin`), watertight 3D-print-ready repaired mesh (`ready-mesh`). |
 
 ---
 
