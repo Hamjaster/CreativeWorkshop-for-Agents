@@ -1,5 +1,7 @@
 rtmlib==0.0.16
-onnxruntime==1.32.0
+# onnxruntime 1.32.0 ships no Intel Mac wheel
+onnxruntime==1.32.0; sys_platform != "darwin" or platform_machine != "x86_64"
+onnxruntime==1.23.2; sys_platform == "darwin" and platform_machine == "x86_64"
 opencv-python==4.11.0.86
 opencv-contrib-python==4.11.0.86
 numpy==1.26.4
