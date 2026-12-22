@@ -719,6 +719,13 @@ def _ff_escape(text):
     return str(text).replace("\\", "\\\\").replace(":", "\\:").replace("'", r"\'\''")
 
 
+def _ff_color(value, name):
+    # Colours go into the filter graph unquoted: anything else could add filters that write files.
+    if not re.fullmatch(r"(#|0x)?[A-Za-z0-9]+(@(0x[0-9A-Fa-f]+|[0-9]*\.?[0-9]+))?", value):
+        raise ValueError(f"{name} must be a colour name or hex with optional @opacity, got {value!r}")
+    return value
+
+
 def audio_edit_split(inp, s, out_dir):
     seg = max(0.25, float(s.get("segment_seconds", 1.0)))
     fmt = str(s.get("format", "wav")).lower()
@@ -775,8 +782,10 @@ def video_timeline_split(inp, s, out_dir):
 def video_composite_text_overlay(inp, s, out_dir):
     text = _ff_escape(s.get("text", "Sample Title"))
     size = int(s.get("font_size", 28))
-    color = str(s.get("color", "white")).strip() or "white"
+    color = _ff_color(str(s.get("color", "white")).strip() or "white", "color")
     box_color = str(s.get("box_color", "black@0.5")).strip()
+    if box_color:
+        _ff_color(box_color, "box_color")
     pos = s.get("position", "bottom")
     m = int(s.get("margin", 16))
     coords = {

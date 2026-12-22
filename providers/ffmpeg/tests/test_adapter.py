@@ -212,6 +212,20 @@ class FFmpegAdapterTests(unittest.TestCase):
                                                   "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"])
                 self.assertGreater(max(pixels), 200)
 
+    def test_text_overlay_colors_cannot_add_filters(self):
+        cap = "video.composite.text-overlay@1"
+        target = os.path.join(self.tmp, "victim.txt").replace("\\", "/").replace(":", "\\:")
+        payload = f"black,metadata=mode=add:key=k:value=v,metadata=mode=print:file='{target}',drawtext=text=x"
+        for name in ("color", "box_color"):
+            with self.subTest(setting=name):
+                res = self.invoke(cap, "video", self.video, {name: payload})
+                self.assertIn(f"{name} must be a colour", res["error"]["message"])
+                self.assertFalse(os.path.exists(os.path.join(self.tmp, "victim.txt")))
+        for color in ("white", "#ffffff", "0xFF0000@0.5", "black@0x80", "red@.5"):
+            with self.subTest(color=color):
+                res = self.invoke(cap, "video", self.video, {"color": color, "box_color": color})
+                self.assertIn("result", res)
+
     def test_audio_analysis_and_processing(self):
         loud = self.invoke("audio.analyze.loudness@1", "audio", self.audio)
         self.assertIn("integrated_lufs", loud["result"]["outputs"]["loudness"]["props"])
