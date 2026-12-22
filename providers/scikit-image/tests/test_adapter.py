@@ -65,6 +65,17 @@ class ScikitImageTests(unittest.TestCase):
         with Image.open(out["path"]) as image:
             self.assertEqual(image.getpixel((4, 4)), (200, 200, 200, 128))
 
+    def test_gif_loads_as_its_first_frame(self):
+        frame = Image.new("RGB", (40, 20), (200, 40, 40))
+        for name, extra in (("one.gif", []), ("anim.gif", [Image.new("RGB", (40, 20), "white")])):
+            path = os.path.join(self.tmp, name)
+            frame.save(path, save_all=True, append_images=extra)
+            with self.subTest(name=name):
+                out = self.invoke("image.filter.denoise@1", path=path)["result"]["outputs"]["image"]
+                with Image.open(out["path"]) as image:
+                    self.assertEqual(image.size, (40, 20))
+                    self.assertAlmostEqual(image.getpixel((5, 5))[0], 200, delta=3)
+
 
 if __name__ == "__main__":
     unittest.main()

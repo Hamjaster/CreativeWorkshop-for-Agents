@@ -5,13 +5,18 @@ import sys
 
 import numpy as np
 import skimage
+from PIL import Image
 from skimage import color, feature, filters, io, measure, metrics, restoration, transform, util
 
 PROVIDER = "scikit-image"
 
 
 def _load_rgb(path):
-    arr = io.imread(path)
+    with Image.open(path) as im:
+        if im.format == "GIF":  # imread returns a GIF as a stack of frames; use the first
+            arr = np.asarray(im.convert("RGBA" if im.has_transparency_data else "RGB"))
+        else:
+            arr = io.imread(path)
     alpha = None
     if arr.ndim == 2:
         rgb = color.gray2rgb(arr)
